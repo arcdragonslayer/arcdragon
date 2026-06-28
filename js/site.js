@@ -1,0 +1,1 @@
+window.SITE = { role: 'game' };

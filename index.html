@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>ARCDRAGON SLAYER — $DRAGO · Neon Slayer Arcade on Solana</title>
+<link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/favicon.png">
+<!-- social / link-preview card -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://play.arcdragon.xyz/">
+<meta property="og:title" content="ARCDRAGON SLAYER">
+<meta property="og:description" content="A neon voxel arcade world on Solana — clear the cabinets, slay the Dragon King, earn $DRAGO.">
+<meta property="og:image" content="https://play.arcdragon.xyz/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ARCDRAGON SLAYER">
+<meta name="twitter:description" content="A neon voxel arcade world on Solana — clear the cabinets, slay the Dragon King, earn $DRAGO.">
+<meta name="twitter:image" content="https://play.arcdragon.xyz/assets/og-image.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- 3D world -->
+  <canvas id="world-canvas"></canvas>
+  <div id="crt-overlay" class="hidden"></div>
+
+  <!-- HUD -->
+  <div id="hud" class="hidden">
+    <div class="topbar">
+      <div class="tag pink">
+        <div class="row"><span class="lbl">PLAYER</span><span class="val" id="hud-name">YOU</span></div>
+        <div class="row"><span class="lbl">ZONE</span><span class="val" id="hud-zone">PLAZA</span></div>
+      </div>
+      <div class="tag">
+        <div class="row title">★ ARCDRAGON SLAYER</div>
+        <div class="row"><span class="lbl">ONLINE</span><span class="val" id="hud-online">1</span></div>
+        <div class="row"><span class="lbl"><span class="cpunk-coin"></span> DRAGO</span><span class="val" id="hud-coins">0</span></div>
+      </div>
+    </div>
+    <div class="hud-btns">
+      <button class="hud-btn" id="connect-btn" style="display:none;border-color:var(--neon-green,#39ff14);color:var(--neon-green,#39ff14);">👻 CONNECT WALLET</button>
+      <button class="hud-btn" id="rank-btn">🏆 RANKS</button>
+      <button class="hud-btn" id="airdrop-btn">🪂 AIRDROP</button>
+      <button class="hud-btn" id="guide-btn">❓ HOW TO PLAY</button>
+      <button class="hud-btn" id="docs-btn">📖 DOCS</button>
+      <button class="hud-btn" id="exit-btn" style="border-color:#ff4d6d;color:#ff4d6d;">⏏ EXIT</button>
+    </div>
+    <div id="action-prompt"></div>
+    <div id="dialog"><div class="who"></div><div class="msg"></div></div>
+    <div id="hint"><b>WASD</b> move &nbsp;•&nbsp; <b>mouse</b> steer &nbsp;•&nbsp; <b>2×W</b> run &nbsp;•&nbsp; <b>SPACE</b> jump &nbsp;•&nbsp; <b>click</b> punch/shoot &nbsp;•&nbsp; <b>E</b> interact &nbsp;•&nbsp; <b>ESC</b> leave</div>
+  </div>
+
+  <!-- minimap (world map display) -->
+  <div id="minimap"><div class="lbl">MAP</div><canvas id="minimap-canvas" width="150" height="150"></canvas></div>
+
+  <!-- in-room minigame HUD -->
+  <div id="room-hud"><div class="rh-top" id="rh-top"></div></div>
+  <div id="room-banner"></div>
+  <div id="room-toast"></div>
+
+  <!-- Character creation -->
+  <div id="creation" class="overlay">
+    <div class="synth-bg"><div class="sun"></div><div class="floor"></div></div>
+    <div class="panel">
+      <button class="btn ghost back-home" id="create-back">← HOME</button>
+      <h1>CREATE YOUR SLAYER</h1>
+      <div class="sub">▸ build your slayer, then JACK IN — connect Phantom or play as Guest ◂</div>
+      <div class="body">
+        <div id="preview-wrap">
+          <canvas id="preview-canvas"></canvas>
+          <div class="floortag">drag to rotate</div>
+        </div>
+        <div id="controls"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Boot -->
+  <div id="boot">
+    <img class="boot-logo" src="assets/logo.svg" alt="ARCDRAGON SLAYER">
+    <div class="logo">ARC<span class="v">DRAGON</span> SLAYER</div>
+    <div class="ld">▸ JACKING INTO THE GRID ◂</div>
+  </div>
+
+  <!-- engine -->
+  <script src="lib/three.min.js"></script>
+  <script src="lib/GLTFLoader.js"></script>
+  <script src="lib/SkeletonUtils.js"></script>
+  <script src="js/launch.js"></script>
+  <script src="js/site.js"></script>
+  <script src="js/brand.js"></script>
+  <script src="js/net.js"></script>
+  <script src="js/leaderboard.js"></script>
+  <script src="js/wallet.js"></script>
+  <script src="js/avatar.js"></script>
+  <script src="js/arcade.js"></script>
+  <!-- games -->
+  <script src="js/games/serpent.js"></script>
+  <script src="js/games/paddle.js"></script>
+  <script src="js/games/blockfall.js"></script>
+  <script src="js/games/invaders.js"></script>
+  <script src="js/games/chomp.js"></script>
+  <script src="js/games/kong.js"></script>
+  <!-- systems -->
+  <script src="js/mmo.js"></script>
+  <script src="js/shop.js"></script>
+  <script src="js/world.js"></script>
+  <script src="js/rank.js"></script>
+  <script src="js/chat.js"></script>
+  <script src="js/mp.js"></script>
+  <!-- rooms (register into ROOMS) -->
+  <script src="js/rooms/arena.js"></script>
+  <script src="js/rooms/stage.js"></script>
+  <script src="js/rooms/dungeon.js"></script>
+  <script src="js/rooms/prizevault.js"></script>
+  <script src="js/rooms/fishing.js"></script>
+  <script src="js/rooms/dragon.js"></script>
+  <!-- ui + boot -->
+  <script src="js/audio.js"></script>
+  <script src="js/docs.js"></script>
+  <script src="js/airdrop.js"></script>
+  <script src="js/hero.js"></script>
+  <script src="js/guide.js"></script>
+  <script src="js/coach.js"></script>
+  <script src="js/character.js"></script>
+  <script src="js/touch.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
